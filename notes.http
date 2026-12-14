@@ -1,0 +1,31 @@
+POST http://localhost:8081/notes
+Content-Type: application/json
+
+{"title": "First", "content": "Hello"}
+
+###
+POST http://localhost:8081/notes
+Content-Type: application/json
+
+{"title": "", "content": "Note without a title"}
+
+###
+GET http://localhost:8081/notes
+
+###
+GET http://localhost:8081/notes/1
+
+###
+PUT http://localhost:8081/notes/1
+Content-Type: application/json
+
+{"title": "Edited", "content": "Changed"}
+
+###
+GET http://localhost:8081/notes/999
+
+###
+DELETE http://localhost:8081/notes/1
+
+###
+GET http://localhost:8081/notes
