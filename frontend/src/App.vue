@@ -96,6 +96,7 @@ onMounted(loadNotes)
       <li v-for="note in notes" :key="note.id" class="note">
         <h2>{{ note.title || 'Untitled' }}</h2>
         <p>{{ note.content }}</p>
+        <small class="time">Updated {{ new Date(note.updatedAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) }}</small>
         <div class="actions">
           <button class="secondary" @click="startEdit(note)">Edit</button>
           <button class="danger" @click="deleteNote(note)">Delete</button>
@@ -120,5 +121,6 @@ button.danger { background: #dc2626; }
 .note-list { list-style: none; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .note { background: white; padding: 1rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
 .note h2 { font-size: 1.1rem; margin: 0 0 0.5rem; }
-.note p { white-space: pre-wrap; margin: 0 0 0.75rem; }
+.note p { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 0.75rem; }
+.time { display: block; font-size: 0.8rem; color: #6b7280; white-space: nowrap; margin-bottom: 0.75rem; }
 </style>
