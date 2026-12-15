@@ -27,6 +27,10 @@ async function loadNotes() {
 
 async function saveNote() {
   error.value = ''
+  if (!content.value.trim()) {
+    error.value = "Note content can't be empty"
+    return
+  }
   const isEdit = editingId.value !== null
   const url = isEdit ? `${API_URL}/${editingId.value}` : API_URL
   try {

@@ -1,6 +1,7 @@
 package com.jiekin.notes_api;
 
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -37,7 +38,7 @@ public class NoteController {
 
     @GetMapping
     public ResponseEntity<List<Note>> getAllNotes() {
-        List<Note> notes = noteRepository.findAll();
+        List<Note> notes = noteRepository.findAll(Sort.by(Sort.Direction.DESC, "updatedAt"));
         return ResponseEntity.ok(notes);
     }
 
